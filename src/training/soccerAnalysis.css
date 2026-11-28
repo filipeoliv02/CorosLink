@@ -1,0 +1,45 @@
+/* Football match analysis (SoccerMatchAnalysis.tsx). Sits in the activity
+   dialog's panel chrome (.activity-detail-visual-panel); the zone bar and
+   figure list reuse activityChannels.css. */
+.activity-soccer { --channels-rule: color-mix(in srgb, var(--text-muted) 24%, transparent); --channels-bed: color-mix(in srgb, var(--text-muted) 6%, transparent); grid-template-rows: none; min-height: 0; align-content: start; gap: 16px; }
+.activity-soccer .activity-detail-visual-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.activity-soccer .activity-detail-visual-heading h3 { display: flex; align-items: center; gap: 7px; }
+.activity-soccer-block { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.activity-soccer-block h4 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+.activity-soccer-figures { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+/* Speed bands: one row per band under the shared zone bar. */
+.activity-soccer-bands { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.activity-soccer-bands li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(96px, auto) minmax(72px, auto); align-items: baseline; gap: 10px; padding: 5px 8px; border: 1px solid transparent; border-radius: 8px; font-size: 12.5px; transition: background 140ms ease, border-color 140ms ease; }
+.activity-soccer-bands li.is-active { border-color: color-mix(in srgb, var(--zone-color) 38%, transparent); background: color-mix(in srgb, var(--zone-color) 10%, transparent); }
+.activity-soccer-band-name { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; color: var(--text-primary); }
+.activity-soccer-band-name i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--zone-color); }
+.activity-soccer-band-range, .activity-soccer-band-distance { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.activity-soccer-band-distance { text-align: right; }
+.activity-soccer-band-time { display: flex; align-items: baseline; gap: 6px; justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.activity-soccer-band-time strong { font-size: 13px; color: var(--text-primary); }
+.activity-soccer-band-time small { min-width: 30px; text-align: right; font-size: 11px; color: var(--text-secondary); }
+
+/* Halves and heatmap side by side, stacked when narrow. */
+.activity-soccer-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.activity-soccer-columns > * { min-width: 0; }
+.activity-soccer-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.activity-soccer-table th, .activity-soccer-table td { padding: 5px 6px; overflow: hidden; border-bottom: 1px solid var(--channels-rule); text-align: right; text-overflow: ellipsis; white-space: nowrap; letter-spacing: normal; text-transform: none; }
+.activity-soccer-table th:first-child { width: 34%; }
+.activity-soccer-table th:first-child, .activity-soccer-table td:first-child { text-align: left; }
+.activity-soccer-table thead th { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+.activity-soccer-table tbody th { font-weight: 600; color: var(--text-secondary); }
+.activity-soccer-table td { color: var(--text-primary); }
+.activity-soccer-table tr.is-sprint td:nth-child(2) { font-weight: 700; }
+.activity-soccer-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+
+.activity-soccer-pitch { display: block; width: 100%; height: auto; }
+.activity-soccer-pitch-bed { fill: var(--channels-bed); }
+.activity-soccer-pitch-line { fill: none; stroke: var(--channels-rule); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.activity-soccer-map-facts { display: flex; gap: 16px; margin: 0; font-size: 12px; }
+.activity-soccer-map-facts div { display: flex; gap: 6px; align-items: baseline; }
+.activity-soccer-map-facts dt { color: var(--text-secondary); }
+.activity-soccer-map-facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+
+.activities-detail-sidebar .activity-soccer-bands li { grid-template-columns: minmax(0, 1fr) auto; }
+.activities-detail-sidebar .activity-soccer-band-range, .activities-detail-sidebar .activity-soccer-band-distance { display: none; }

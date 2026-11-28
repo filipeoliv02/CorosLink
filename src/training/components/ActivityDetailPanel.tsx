@@ -39,6 +39,7 @@ import { isCyclingSportType, isSwimSportType, resolveSportName } from "../sportT
 import { useUnitSystem } from "../../units/UnitSystemProvider";
 import { formatSpeedValue, poolUnitSystem } from "../../units/units";
 import { lowerBound, parseActivityStreams, parseActivityZones, type StreamLapKind } from "../activityStreams";
+import { isSoccerSport } from "../soccerAnalysis";
 import { routePaceColoring } from "../routePace";
 import { deriveActivityInsight, lastKnownZoneModel, rememberActivityInsight, useActivityInsights } from "../activityInsights";
 import { trainingLabel } from "../trainingBenefit";
@@ -49,6 +50,7 @@ import { ActivityRouteMap } from "./ActivityRouteMap";
 import { trackRouteProbe } from "./ActivityRouteReadout";
 import { ActivityTimeInZones } from "./ActivityTimeInZones";
 import { RunEfficiencyPanel } from "./RunEfficiency";
+import { SoccerMatchAnalysis } from "./SoccerMatchAnalysis";
 import { StrengthDetailPanel } from "./StrengthDetailPanel";
 import { TrainingLabelChips, TrainingLabelReason } from "./TrainingLabelChip";
 import { ExportMenu } from "./TrainingActivityTable";
@@ -601,6 +603,10 @@ export function ActivityDetailPanel({
           ) : null}
           {/* Running efficiency is still being tried out: development builds only. */}
           {import.meta.env.DEV ? <RunEfficiencyPanel detail={detail} listActivity={listActivity} /> : null}
+          {/* Football: speed bands, efforts, halves and a position heatmap from the same GPS samples. */}
+          {streams && isSoccerSport(streamSportType, sportName) ? (
+            <SoccerMatchAnalysis key={`soccer-${detail.activityId ?? "activity"}`} streams={streams} />
+          ) : null}
           {streams ? (
             <ActivityChannels
               key={`channels-${detail.activityId ?? "activity"}`}

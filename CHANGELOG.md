@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Match analysis for football.** A football (soccer) activity now gets a **Match analysis** card, read from the same per-second GPS and heart rate the activity already loads: work rate (metres per minute), top speed, distance and time in five speed bands (walking to sprinting), high-intensity efforts and sprints, the two halves side by side (split at the half-time break when one was recorded), the fastest efforts, and a position heatmap of where you spent your time, laid along your longest line of movement. A wrist GPS is noisier than a tracking vest, so speed is smoothed over three seconds, impossible jumps are dropped and an effort must last two seconds to count. Sessions with too little GPS (indoor, under five minutes) show no card.
+
 ## [0.1.85] - 2026-11-26
 
 ### Added

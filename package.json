@@ -100,6 +100,7 @@
     "test:activity-streams": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-activity-streams.mjs",
     "test:training-labels": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-training-labels.mjs",
     "test:run-efficiency": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-run-efficiency.mjs",
+    "test:soccer-analysis": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-soccer-analysis.mjs",
     "test:training-activities-ui": "electron scripts/test-training-activities-ui.cjs",
     "test:swim-detail-ui": "npm run build:electron && electron scripts/test-swim-detail-ui.cjs",
     "test:weekly-activity": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs scripts/test-weekly-activity.mjs",
